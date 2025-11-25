@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沙漠正方体心理测试</title>
+<style>
+  body { font-family: "微软雅黑", sans-serif; background: #fef6f0; color: #333; padding: 20px; }
+  h1 { text-align: center; color: #ff6f61; }
+  .question { margin: 15px 0; }
+  .option { margin: 5px 0; }
+  button { background: #ff6f61; color: #fff; border: none; padding: 10px 15px; margin-top: 20px; cursor: pointer; border-radius: 5px; }
+  .result { margin-top: 25px; padding: 15px; border: 1px solid #ff6f61; border-radius: 5px; background: #fff3f0; display: none; }
+</style>
+</head>
+<body>
+
+<h1>沙漠正方体心理测试</h1>
+
+<form id="testForm">
+  <div class="question">
+    <p>1️⃣ 你在沙漠中看见一个 <b>正方体</b>，你先注意它的什么？</p >
+    <select name="cube" required>
+      <option value="">请选择</option>
+      <option value="大">大</option>
+      <option value="小">小</option>
+      <option value="透明">透明</option>
+      <option value="彩色">彩色</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <p>2️⃣ 梯子在沙漠里，你会把它放在哪？</p >
+    <select name="ladder" required>
+      <option value="">请选择</option>
+      <option value="靠近">靠近自己</option>
+      <option value="远离">远离</option>
+      <option value="悬空">悬空</option>
+      <option value="搭在建筑上">搭在建筑上</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <p>3️⃣ 看到马，你第一反应是什么？</p >
+    <select name="horse" required>
+      <option value="">请选择</option>
+      <option value="骑">骑它</option>
+      <option value="观察">观察它</option>
+      <option value="远离">远离</option>
+      <option value="喂食">喂食</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <p>4️⃣ 看到花，你会如何？</p >
+    <select name="flowers" required>
+      <option value="">请选择</option>
+      <option value="摘">摘</option>
+      <option value="欣赏">欣赏</option>
+      <option value="忽略">忽略</option>
+      <option value="种">种</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <p>5️⃣ 遇到风暴，你会怎么做？</p >
+    <select name="storm" required>
+      <option value="">请选择</option>
+      <option value="躲">躲避</option>
+      <option value="迎向">迎向</option>
+      <option value="逃跑">逃跑</option>
+      <option value="观察">观察</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <p>6️⃣ 看到下沉洞口，你会？</p >
+    <select name="pit" required>
+      <option value="">请选择</option>
+      <option value="靠近">靠近</option>
+      <option value="绕过">绕过</option>
+      <option value="探索">探索</option>
+      <option value="忽略">忽略</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <p>7️⃣ 木屋你会怎么做？</p >
+    <select name="cabin" required>
+      <option value="">请选择</option>
+      <option value="进去">进去</option>
+      <option value="绕过">绕过</option>
+      <option value="观察">观察</option>
+      <option value="焚毁">焚毁</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <p>8️⃣ 沙漠里你发现蜡烛，你会？</p >
+    <select name="candle" required>
+      <option value="">请选择</option>
+      <option value="点燃">点燃</option>
+      <option value="熄灭">熄灭</option>
+      <option value="收藏">收藏</option>
+      <option value="忽略">忽略</option>
+    </select>
+  </div>
+
+  <button type="button" onclick="showResult()">提交并查看解析</button>
+</form>
+
+<div class="result" id="resultDiv"></div>
+
+<script>
+function showResult() {
+  const form = document.getElementById('testForm');
+  const data = {};
+  for (let el of form.elements) {
+    if (el.tagName === 'SELECT') {
+      data[el.name] = el.value;
+      if (!el.value) {
+        alert('请完成所有题目');
+        return;
+      }
+    }
+  }
+
+  const resultDiv = document.getElementById('resultDiv');
+  resultDiv.style.display = 'block';
+  resultDiv.innerHTML = `
+<h2>🧠 你的心理解析结果</h2>
+<p>🔶 正方体：${data.cube} → 代表你的自我认知和控制感</p >
+<p>🪜 梯子：${data.ladder} → 代表你的人际关系态度</p >
+<p>🐎 马：${data.horse} → 代表你的行动力和情绪表达</p >
+<p>🌸 花：${data.flowers} → 代表你的温柔和创造力</p >
+<p>🌪️ 风暴：${data.storm} → 代表你面对压力的方式</p >
+<p>🕳️ 下沉洞口：${data.pit} → 代表你的潜意识阴影</p >
+<p>🏚️ 木屋：${data.cabin} → 代表你的安全感来源</p >
+<p>🕯️ 蜡烛：${data.candle} → 代表你的灵魂火种</p >
+<p>💡 每个选择都反映了你隐藏的性格和情绪模式，分享给朋友看看他们是否也认同你的选择吧！</p >
+  `;
+}
+</script>
+
+</body>
+</html>
